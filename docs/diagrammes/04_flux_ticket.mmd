@@ -1,0 +1,23 @@
+sequenceDiagram
+  actor T as Technicien
+  participant O as Orchestration
+  participant M as Serveur MCP
+  T->>O: Prépare un ticket
+  O->>M: get_open_tickets(id)
+  M-->>O: Tickets déjà ouverts
+  O-->>T: Brouillon exact du ticket
+  Note over O: Workflow suspendu
+  alt Approuvé
+    T->>O: Approbation
+    O->>O: Jeton lié à l'utilisateur et au contenu
+    O->>M: create_ticket(id, titre, description, jeton)
+    Note over M: Vérifie droits, jeton et clé d'idempotence
+    M-->>O: Ticket créé ou doublon renvoyé
+    O-->>T: Confirmation
+  else Modifié
+    T->>O: Correction du contenu
+    Note over O: Ancien jeton invalide, nouvelle validation
+  else Refusé
+    T->>O: Refus
+    O-->>T: Aucun ticket créé
+  end

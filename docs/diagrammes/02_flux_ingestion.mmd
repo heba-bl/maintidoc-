@@ -1,0 +1,15 @@
+flowchart LR
+  A["PDF ou image"] --> B["Lecture de inventaire.csv : id, version, groupes"]
+  B --> C{"Type de fichier ?"}
+  C -->|"PDF texte"| D["Extraction texte, tableaux, figures"]
+  C -->|"PDF scanné"| E["OCR local"]
+  C -->|"Image"| F["Conservation de l'original"]
+  E --> G["Découpage en éléments"]
+  D --> G
+  F --> G
+  G --> H["Embeddings texte"]
+  G --> I["Embeddings image"]
+  H --> J[("Index vectoriel avec métadonnées")]
+  I --> J
+  G --> K[("Fichiers originaux")]
+  G --> L[("Base de métadonnées")]

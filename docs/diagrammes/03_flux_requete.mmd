@@ -1,0 +1,30 @@
+sequenceDiagram
+  actor T as Technicien
+  participant I as Interface
+  participant A as API
+  participant O as Orchestration
+  participant R as Recherche
+  participant V as VLM
+  participant M as MCP
+  T->>I: Question + photo
+  I->>A: Requête authentifiée
+  Note over A: Contrôle 1 : identité, groupes
+  A->>O: Demande + groupes
+  O->>V: Photo : décrire le voyant
+  V-->>O: Observation visuelle
+  O->>R: Recherche limitée aux groupes
+  Note over R: Contrôle 2 : filtre avant recherche
+  R-->>O: Extraits et figures autorisés
+  opt Historique utile
+    O->>M: get_equipment_history(id)
+    Note over M: Contrôle 4 : droits vérifiés
+    M-->>O: Interventions
+  end
+  O->>V: Rédiger avec les sources
+  V-->>O: Projet de réponse
+  Note over O: Contrôle 3 : citation existante et soutenant l'affirmation
+  alt Preuves suffisantes
+    O-->>T: Réponse sourcée
+  else Photo illisible, sources absentes ou contradictoires
+    O-->>T: Clarification ou abstention
+  end
