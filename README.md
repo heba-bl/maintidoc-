@@ -68,8 +68,10 @@ python scripts/ingest.py --corpus corpus/
 3. **Tableaux** : `find_tables` de PyMuPDF, puis relecture de chaque cellule pour réparer les mots coupés dans les
    colonnes étroites (« TECH-0 / 5 »), puis contrôle croisé par pdfplumber (voir § 5).
 4. **OCR** des pages scannées (`format = pdf_scanne`) avec RapidOCR, et lecture du texte visible sur les photos.
-5. **Découpage par structure** : un passage = une section (cible 900 caractères, maximum 1 400, chevauchement
-   d'une unité si une section est coupée) ; un tableau = un élément (coupé par groupes de lignes, en-tête répété,
+5. **Découpage par structure** : chaque sous-section commence un passage, sauf si le passage en cours fait moins de
+   200 caractères ; un passage vise 900 caractères au plus et se coupe entre deux paragraphes, la dernière unité étant
+   répétée si elle fait 150 caractères au plus (chevauchement) ; un paragraphe de plus de 1 400 caractères est coupé
+   entre deux phrases, et un reste de moins de 200 caractères rejoint son voisin ; un tableau = un élément (coupé par groupes de lignes, en-tête répété,
    s'il est long) ; une figure = un élément ; une photo = un élément. Chaque élément est vectorisé avec un en-tête
    de contexte « titre du document — section ».
 6. **Conservation** : original, image de chaque page (110 dpi), image de chaque figure (200 dpi) et miniature,
@@ -145,12 +147,13 @@ en mode local et en mode Docker (les ex aequo exacts sont départagés par ident
 | Base vectorielle | Qdrant 1.20.2, qdrant-client 1.20.0 | Apache 2.0 | imposé |
 | Métadonnées, fichiers | PostgreSQL 18.7 (pilote pg8000), MinIO (image `pgsty/minio`, accès S3 par boto3) | PostgreSQL, AGPL-3.0 | imposés |
 | API, interface | FastAPI 0.141, Streamlit 1.66 | MIT, Apache 2.0 | imposés |
+| Modèle vision-langage (semaine 3) | API Claude `claude-opus-5-5` (aperçu : `rechercher.py --repondre`) | propriétaire, payante | remplace Qwen2.5-VL-7B, imposé mais trop lourd pour le GPU : benchmark au § 4.4 du rapport |
 
 Tous les résultats de benchmark (qualité, temps, mémoire, licence, décision) sont dans `eval/benchmark_outils.csv`.
 
 **Ressources** : GPU de 12 Go seulement, d'où des modèles de taille moyenne (BGE-M3, CLIP ViT-B/32). Le benchmark
-du modèle vision-langage montre que Qwen2.5-VL-7B (16,6 Go de poids en bf16) ne tient pas sur ce GPU ; il s'exécute
-sur un GPU distant (`eval/vlm/benchmark_qwen_kaggle.ipynb`).
+du modèle vision-langage montre que Qwen2.5-VL-7B (16,6 Go de poids en bf16) ne tient pas sur ce GPU : nous retenons
+l'API Claude pour la semaine 3, et Qwen se mesure sur un GPU distant (`eval/vlm/benchmark_qwen_kaggle.ipynb`).
 
 **Notes Windows** : sur un poste où Windows Smart App Control est actif, certaines bibliothèques compilées
 récemment publiées peuvent être bloquées (observé pour `psycopg`, `python-bidi`, un module de PyMuPDF). Les

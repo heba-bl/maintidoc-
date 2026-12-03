@@ -82,6 +82,10 @@ class mesurer:
         if self._torch is not None:
             pic = sum(self._torch.cuda.max_memory_allocated(d) for d in self._gpus)
             self.m.gpu_pic_mo = max(0.0, (pic - self._gpu0) / 2**20)
+            # Valeurs absolues : mémoire déjà occupée au départ (ex. poids d'un modèle chargé) et pic total observé.
+            # Avec plusieurs GPU, somme des pics de chaque carte (légère surestimation s'ils ne sont pas simultanés).
+            self.m.details["gpu_depart_mo"] = self._gpu0 / 2**20
+            self.m.details["gpu_pic_absolu_mo"] = pic / 2**20
         return False
 
 
@@ -100,9 +104,10 @@ def machine() -> str:
     try:
         import torch
 
-        if torch.cuda.is_available():
+        n = torch.cuda.device_count() if torch.cuda.is_available() else 0
+        if n:
             p = torch.cuda.get_device_properties(0)
-            gpu = f"{p.name} {p.total_memory / 2**30:.0f} Go"
+            gpu = f"{n} x " * (n > 1) + f"{p.name} {p.total_memory / 2**30:.0f} Go"
     except ImportError:
         pass
     return f"{cpu}, {ram:.0f} Go RAM, {gpu}"

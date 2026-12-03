@@ -1,6 +1,6 @@
 # Veille sur les bonnes pratiques RAG multimodal
 
-**MaintiDoc, livrable 2 · Équipe BAETOUTY-SAHIA · novembre 2026**
+**MaintiDoc, livrable 2 · Équipe BAETOUTY-SAHIA : Hibatallah BAETOUTY, Abdelali SAHIA · décembre 2026**
 
 ## 1. Méthode
 
@@ -9,7 +9,7 @@ colonne ? Faut-il ajouter une recherche par mots-clés pour les codes OBD-II (P0
 une figure ou une photo avec une question en français ? Où appliquer les droits d'accès dans une base vectorielle ?
 Comment mesurer, dès la semaine 2, que la recherche fonctionne ?
 
-**Outils et période.** Du 27 au 30 novembre 2026 : moteurs de recherche, arXiv, documentations officielles (PyMuPDF,
+**Outils et période.** Du 27 novembre au 3 décembre 2026 : moteurs de recherche, arXiv, documentations officielles (PyMuPDF,
 Docling, Qdrant, Microsoft Learn, Ragas), référentiel OWASP. Un assistant IA (Claude Code) a proposé des pistes. Chaque
 lien a ensuite été rouvert par une seconde lecture indépendante qui a contrôlé le titre exact, les auteurs, la date et
 les chiffres cités ; 41 sources ont passé ce contrôle, nous en retenons 22, lues par l'équipe (colonne `verifie_par`
@@ -25,14 +25,17 @@ retenu) et BEIR [S20] (la référence des mesures de recherche).
 mélange plusieurs sujets ; trop court, il perd son contexte. Une ligne de tableau séparée de son en-tête ne veut plus
 rien dire.
 
-**Approches.** (1) Blocs de taille fixe avec chevauchement : simples, meilleurs scores entre 256 et 512 jetons dans
-[S1], mais coupent phrases, étapes et tableaux. (2) Découpage selon la structure (titres, tableaux, figures) : +5 points
-d'exactitude des réponses face aux blocs de 512 jetons sur des rapports financiers [S2] ; c'est le principe du
+**Approches.** (1) Blocs de taille fixe avec chevauchement : simples ; 256 à 512 jetons offrent le meilleur compromis
+entre fidélité et pertinence [S1], mais ces blocs coupent phrases, étapes et tableaux. (2) Découpage selon la structure (titres, tableaux, figures) : +5 points
+d'exactitude des réponses (53,2 % contre 48,2 %) face aux meilleurs blocs fixes, de 512 jetons, sur des rapports
+financiers [S2] ; c'est le principe du
 HybridChunker de Docling [S4]. (3) Tableau conservé entier ou coupé entre deux lignes avec l'en-tête répété [S3][S4].
-(4) En-tête de contexte devant chaque passage : −35 % d'échecs de recherche quand un LLM rédige ce contexte [S6].
+(4) En-tête de contexte rédigé par un LLM devant chaque passage : −35 % d'échecs de recherche dans les 20 premiers
+résultats (de 5,7 % à 3,7 %), −49 % avec un BM25 contextuel en plus [S6].
 
 **Avantages et limites.** La structure donne des unités de sens et des pages exactes, mais dépend de la détection
-(titres, OCR). Les tailles optimales publiées viennent d'autres corpus [S1][S5] : à vérifier sur le nôtre. Le contexte
+(titres, OCR). Les tailles optimales publiées viennent d'autres corpus [S1], et les résultats varient selon le corpus [S5] : à
+vérifier sur le nôtre. Le contexte
 rédigé par LLM coûte un appel par passage.
 
 **Retenu pour MaintiDoc.** Découpage par structure (une section = un passage, 900 caractères visés), un élément par
@@ -48,11 +51,11 @@ repères (F14) qui ne diffèrent parfois que d'un caractère.
 
 **Approches.** BM25 ou vecteurs creux à côté du dense ; BGE-M3 fournit les deux d'un seul modèle, et leur combinaison
 améliore le nDCG@10 sur MIRACL (70,4 contre 69,2) [S7]. Fusion des listes : RRF, qui ne regarde que les rangs (k = 60,
-peu sensible entre 10 et 100) [S9], DBSF, ou combinaison pondérée des scores [S8][S10].
+valeur fixée lors d'une étude pilote) [S9], DBSF, ou combinaison pondérée des scores [S8][S10].
 
 **Avantages et limites.** RRF ne demande ni réglage ni normalisation [S9] ; mais il ignore les écarts de score, et une
 combinaison convexe réglée sur quelques requêtes annotées fait mieux [S10]. Attention : le k par défaut de Qdrant vaut 2,
-pas 60 [S8]. En français, le gain du lexical sur MIRACL est nul [S7] : à mesurer sur nos codes.
+pas 60 [S8] : il faut le fixer si l'on utilise la fusion de Qdrant. En français, le gain du lexical sur MIRACL est nul [S7] : à mesurer sur nos codes.
 
 **Retenu pour MaintiDoc.** Listes dense et lexicale de BGE-M3, fusion RRF k = 60 calculée en Python (le rang de chaque
 élément dans chaque liste reste visible pour analyser les échecs). La pondération réglée sur notre jeu de questions est
@@ -65,7 +68,8 @@ technicien doit retrouver la documentation qui lui correspond.
 
 **Approches.** (1) Encodeur texte-image de type CLIP, rendu multilingue par distillation [S13] ou entraîné en
 multilingue comme SigLIP 2 [S12]. (2) Description des images par un modèle vision-langage, puis indexation du texte :
-0,43 d'exactitude contre 0,37 avec CLIP sur des manuels industriels [S14]. (3) Recherche directe sur l'image de la page
+sur des manuels industriels, résumer les images en texte donne une exactitude des réponses de 0,43, contre 0,37
+avec des embeddings CLIP [S14]. (3) Recherche directe sur l'image de la page
 (ColPali) : 81,3 de nDCG@5 contre 67,0 pour une chaîne texte, mais 257 Ko par page et un entraînement en anglais [S11].
 
 **Avantages et limites.** CLIP est léger et local, mais faible sur les petits détails (lequel des voyants est allumé).

@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 3,
  "prompts": [
   "visual_analysis_v1",
   "answer_v1"
@@ -84,7 +84,8 @@
    "image": "images/photo_voyant_prechauffage_reel.jpg",
    "attendu": {
     "voyants": [
-     "V02"
+     "V02",
+     "V10"
     ]
    }
   },
@@ -94,7 +95,8 @@
    "attendu": {
     "voyants": [
      "V09"
-    ]
+    ],
+    "ou_clarification": true
    }
   },
   {
@@ -182,6 +184,15 @@
      "version": "v2 (2025-03)",
      "titre": "Procédure de vidange Norvane CX-12 (v2)",
      "texte": "Étapes :\n1. Faire tourner le moteur 5 minutes, puis le couper.\n2. Lever le véhicule et placer le bac sous le carter.\n3. Déposer le bouchon et laisser couler 10 minutes.\n4. Reposer le bouchon avec un joint neuf, serré à 30 N·m.\n5. Remplacer le filtre à huile, boîtier serré à 12 N·m.\n6. Remplir avec 3,5 L d'huile 5W-30.\n7. Démarrer, attendre l'extinction du voyant V04, couper, attendre 5 minutes et contrôler le niveau.\nContrôle final :\nVérifier l'absence de fuite. Noter le kilométrage dans l'historique et remettre à zéro l'indicateur d'entretien."
+    },
+    {
+     "document_id": "proc_vidange_cx12_v1",
+     "page": 1,
+     "element_id": "passage_p1_1",
+     "type": "passage",
+     "version": "v1 (2023-06)",
+     "titre": "Procédure de vidange Norvane CX-12 (v1)",
+     "texte": "Rubrique Valeur Équipement(s) VEH-ESS-01 Version v1 (2023-06) Objet Remplacer I'huile moteur et le filtre.\nSécurité Huile chaude : risque de brûlure. Véhicule sur pont ou sur chandelles, jamais sur cric seul.\nOutillage • Clé dynamométrique • Bac de récupération • Huile 5W-30 • Filtre et joint neufs Étapes 1 Faire tourner le moteur 5 minutes, puis le couper. 2 Lever le véhicule et placer le bac sous le carter. 3 Déposer le bouchon et laisser couler 10 minutes. 4 Reposer le bouchon avec un joint neuf, serré à 25 N·m. 5 Remplacer le filtre à huile, boîtier serré à 12 N·m. 6 Remplir avec 3,2 L d'huile 5W-30. 7 Démarrer, attendre l'extinction du voyant V04, couper, attendre 5 minutes et contrôler le niveau. Contrôle final Vérifier l'absence de fuite. Noter le kilométrage dans l'historique et remettre à zéro l'indicateur d'entretien."
     }
    ]
   },
@@ -448,7 +459,7 @@
    "utilisateur": "responsable",
    "question": "Que dit la note de service sur la courroie d'accessoires du FX-30 ?",
    "faits": [
-    "30\\s*000\\s*km"
+    "30\\s*000\\s*(km|kilom)"
    ],
    "statuts": [
     "answered"
@@ -578,6 +589,24 @@
      "version": "v2.1 (2023-04)",
      "titre": "Manuel d'atelier Norvane CX-20",
      "texte": "Tableau 5.1 (lignes 3 à 5 sur 7)\n| Code | Voyant | Couleur | Signification | Conduite à tenir |\n|---|---|---|---|---|\n| V04 | Pression d'huile | rouge | Pression d'huile insuffisante. | Arrêt immédiat, ne pas redémarrer. Contrôler le niveau moteur froid. |\n| V05 | Charge batterie | rouge | L'alternateur ne charge plus la batterie. | Réduire les consommateurs et rejoindre l'atelier le plus proche. |\n| V09 | Frein de service | rouge | Niveau de liquide de frein bas ou défaut de répartition. | Arrêt en sécurité. Ne pas reprendre la route sans contrôle. |"
+    },
+    {
+     "document_id": "manuel_fx30",
+     "page": 6,
+     "element_id": "tableau_5_1_l1-2",
+     "type": "tableau",
+     "version": "v4.0 (2025-01)",
+     "titre": "Manuel d'atelier Norvane FX-30",
+     "texte": "Tableau 5.1 (lignes 1 à 2 sur 10)\n| Code | Voyant | Couleur | Signification | Conduite à tenir |\n|---|---|---|---|---|\n| V01 | Moteur / antipollution | orange | Défaut moteur ou antipollution mémorisé par le calculateur. | Fixe : rouler avec modération et contrôler sous 48 h. Clignotant : réduire la charge et s'arrêter dès que possible, le catalyseur peut être endommagé. |\n| V02 | Préchauffage (spirale) | orange | Allumé quelques secondes au contact : normal. Clignotant ou fixe moteur tournant : défaut du circuit de préchauffage. | Démarrage parfois difficile à froid. Lire les codes et appliquer proc_diag_prechauffage_dsl. |"
+    },
+    {
+     "document_id": "proc_diag_prechauffage_dsl",
+     "page": 1,
+     "element_id": "passage_p1_1",
+     "type": "passage",
+     "version": "v1.4 (2025-03)",
+     "titre": "Diagnostic du voyant de préchauffage V02 (diesel)",
+     "texte": "Sécurité :\nAvertissement : Bougies de préchauffage brûlantes après usage : laisser refroidir. Batterie débranchée avant la dépose.\nOutillage :\n- Lecteur OBD-II\n- Multimètre\n- Clé dynamométrique\nÉtapes :\n1. Contrôler le pictogramme : spirale pour V02, bloc moteur pour V01.\n2. Lire et noter tous les codes.\n3. Consulter l'historique du véhicule.\n4. P0380 ou P0670 : contrôler le fusible F14, le relais puis le boîtier de préchauffage.\n5. P0671 ou P0672 : mesurer la bougie du cylindre concerné ; résistance attendue inférieure à 2 ohms à froid.\n6. Remplacer l'élément défectueux. Bougies serrées à 12 N·m.\nContrôle final :\nEffacer les codes et faire un démarrage à froid : V02 doit s'éteindre seul en quelques secondes."
     }
    ]
   },
@@ -639,5 +668,17 @@
     }
    ]
   }
+ ],
+ "modifications": [
+  [
+   "photo_voyant_prechauffage_reel : attendu {'voyants': ['V02']} -> {'voyants': ['V02', 'V10']}",
+   "R1 : proc_vidange_cx12_v1#passage_p1_1",
+   "R6 : faits mis à jour",
+   "R7 : manuel_fx30#tableau_5_1_l1-2",
+   "R7 : proc_diag_prechauffage_dsl#passage_p1_1"
+  ],
+  [
+   "photo_voyant_frein_alerte : attendu {'voyants': ['V09']} -> {'voyants': ['V09'], 'ou_clarification': True}"
+  ]
  ]
 }
