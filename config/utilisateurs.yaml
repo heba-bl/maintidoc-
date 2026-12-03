@@ -1,0 +1,30 @@
+# Utilisateurs FICTIFS de démonstration et leurs groupes d'accès (modèle d'accès du livrable 1, section 4.5).
+# Aucun mot de passe ni jeton ici : l'identité est transmise par l'en-tête HTTP « X-Utilisateur ».
+# Les groupes sont toujours résolus côté serveur à partir de ce fichier, jamais fournis par le client.
+# Un document est visible si l'utilisateur appartient à AU MOINS UN des groupes de sa colonne groupe_acces
+# (corpus/inventaire.csv).
+
+groupes:
+  techniciens_dashboard:
+    description: Techniciens de niveau 1. Documents de la famille dashboard (voyants, manuels, entretien).
+  techniciens_obd:
+    description: Techniciens de niveau 2. Documents des familles OBD et dashboard.
+  responsables:
+    description: Responsables de maintenance. Tous les documents, y compris les notes internes.
+
+utilisateurs:
+  - id: tech_dashboard
+    nom: TECH-06, technicien dashboard (niveau 1)
+    groupes: [techniciens_dashboard]
+  - id: tech_dashboard_2
+    nom: TECH-07, technicien dashboard (niveau 1)
+    groupes: [techniciens_dashboard]
+  - id: tech_obd
+    nom: TECH-01, technicien OBD (niveau 2)
+    groupes: [techniciens_obd]
+  - id: tech_obd_2
+    nom: TECH-04, technicien OBD (niveau 2)
+    groupes: [techniciens_obd]
+  - id: responsable
+    nom: RESP-01, responsable de maintenance
+    groupes: [responsables]

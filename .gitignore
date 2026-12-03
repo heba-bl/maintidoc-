@@ -12,13 +12,19 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+.pytest_cache/
 
-# Modèles, index et données générées
+# Modèles, index et données générées (recréés par python scripts/ingest.py)
 models/
 *.safetensors
 qdrant_storage/
 mlruns/
+data/
 
-# Système
+# Résultats bruts locaux des benchmarks (les résultats retenus sont dans eval/)
+eval/vlm/resultats_*.json.bak
+
+# Outils et système
+.claude/
 .DS_Store
 Thumbs.db

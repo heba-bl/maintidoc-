@@ -1,0 +1,33 @@
+{
+ "texte": {
+  "questions_notees": 18,
+  "recall_at_5": 0.833,
+  "mrr_at_10": 0.712,
+  "dans_top5": 15
+ },
+ "texte_image": {
+  "questions_notees": 18,
+  "recall_at_5": 1.0,
+  "mrr_at_10": 0.599,
+  "dans_top5": 18
+ },
+ "acces_respecte": "20/20 questions",
+ "reglages_texte_image": {
+  "poids_visuel_1.0": {
+   "recall_at_5": 1.0,
+   "mrr_at_10": 0.599
+  },
+  "poids_visuel_0.5": {
+   "recall_at_5": 0.833,
+   "mrr_at_10": 0.545
+  },
+  "poids_visuel_0.25": {
+   "recall_at_5": 0.833,
+   "mrr_at_10": 0.601
+  },
+  "poids_visuel_0.0": {
+   "recall_at_5": 0.833,
+   "mrr_at_10": 0.712
+  }
+ }
+}

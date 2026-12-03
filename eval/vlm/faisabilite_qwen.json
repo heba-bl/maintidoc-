@@ -1,0 +1,15 @@
+{
+ "modele": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "revision": "cc59489813",
+ "dtype_publie": "bfloat16",
+ "parametres_milliards": 8.29,
+ "poids_go": 16.58,
+ "vram_poste_go": 12.8,
+ "besoins_poids_go": {
+  "bf16 (format publié)": 16.6,
+  "8 bits (estimation)": 8.3,
+  "4 bits NF4 (estimation)": 4.7
+ },
+ "bitsandbytes": "indisponible (ModuleNotFoundError)",
+ "remarque": "à ces poids s'ajoutent les activations et le cache KV, qui grossissent avec la taille des images"
+}

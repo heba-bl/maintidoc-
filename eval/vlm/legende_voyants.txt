@@ -1,0 +1,11 @@
+V01 Moteur / antipollution, orange : pictogramme d'un bloc moteur
+V02 Préchauffage (diesel), orange : pictogramme en spirale (bougie de préchauffage)
+V03 Température du liquide, rouge : thermomètre au-dessus de vagues
+V04 Pression d'huile, rouge : burette d'huile
+V05 Charge batterie, rouge : batterie avec deux bornes
+V06 Filtre à particules (FAP), orange : filtre rectangulaire rempli de points
+V07 AdBlue / SCR, orange : goutte
+V08 Eau dans le gazole, orange : filtre contenant des vagues
+V09 Frein de service, rouge : cercle entre deux arcs, avec un point d'exclamation
+V10 ABS, orange : cercle avec les lettres ABS
+V11 Frein de stationnement, rouge : cercle entre deux arcs, avec la lettre P

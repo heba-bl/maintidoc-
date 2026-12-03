@@ -1,0 +1,25 @@
+{
+ "description": "Questions en français pour le benchmark des encodeurs texte-image. Chaque question vise une ou plusieurs images de l'index visuel (figures des PDF et photos), désignées par document_id et page. Réponses attendues tirées de l'inventaire (colonnes titre et elements_visuels).",
+ "requetes": [
+  {"id": "C01", "question": "voyant orange en forme de spirale allumé sur le tableau de bord", "attendus": ["img_panneau_fx30_prechauffage", "photo_voyant_prechauffage_reel"]},
+  {"id": "C02", "question": "voyant moteur orange allumé", "attendus": ["img_panneau_cx12_moteur", "photo_voyant_moteur_reel"]},
+  {"id": "C03", "question": "voyant rouge de température du liquide de refroidissement allumé", "attendus": ["img_panneau_cx20_temperature"]},
+  {"id": "C04", "question": "voyants du filtre à particules et de l'AdBlue allumés sur le combiné", "attendus": ["img_panneau_px40_fap_adblue"]},
+  {"id": "C05", "question": "plaque constructeur lisible avec l'identifiant du véhicule", "attendus": ["img_plaque_cx20_lisible"]},
+  {"id": "C06", "question": "plaque constructeur floue et illisible", "attendus": ["img_plaque_fx30_illisible"]},
+  {"id": "C07", "question": "photo floue d'un tableau de bord, voyant impossible à identifier", "attendus": ["img_panneau_flou_inconnu"]},
+  {"id": "C08", "question": "voyant de frein rouge avec un point d'exclamation", "attendus": ["photo_voyant_frein_alerte"]},
+  {"id": "C09", "question": "voyant rouge du frein de stationnement avec la lettre P", "attendus": ["photo_voyant_frein_stationnement"]},
+  {"id": "C10", "question": "message écrit Service Engine Soon sur le tableau de bord", "attendus": ["photo_service_engine_soon"]},
+  {"id": "C11", "question": "combiné d'instruments numérique avec des messages en toutes lettres", "attendus": ["photo_combine_numerique"]},
+  {"id": "C12", "question": "tableau de bord de nuit avec l'alerte d'une porte ouverte", "attendus": ["photo_combine_nuit"]},
+  {"id": "C13", "question": "schéma du circuit de préchauffage avec le boîtier et les bougies", "attendus": ["schema_prechauffage_fx30"]},
+  {"id": "C14", "question": "schéma de la ligne d'échappement avec le filtre à particules et le catalyseur SCR", "attendus": ["schema_fap_px40"]},
+  {"id": "C15", "question": "schéma du circuit de refroidissement avec radiateur, thermostat et pompe à eau", "attendus": ["schema_refroidissement_cx20"]},
+  {"id": "C16", "question": "schéma du circuit d'allumage avec les bobines et les bougies", "attendus": ["schema_allumage_cx12"]},
+  {"id": "C17", "question": "planche de tous les voyants du véhicule avec leur code", "attendus": ["manuel_cx12#fig_4_1", "manuel_cx20#fig_4_1", "manuel_fx30#fig_4_1", "manuel_px40#fig_4_1"]},
+  {"id": "C18", "question": "chaîne de lecture des codes de défaut : capteurs, calculateur et prise OBD", "attendus": ["manuel_cx12#fig_6_1", "manuel_cx20#fig_6_1", "manuel_fx30#fig_6_1", "manuel_px40#fig_6_1"]},
+  {"id": "C19", "question": "photo réelle d'un voyant de préchauffage diesel", "attendus": ["photo_voyant_prechauffage_reel"]},
+  {"id": "C20", "question": "panneau de la CX-20 avec un voyant rouge", "attendus": ["img_panneau_cx20_temperature"]}
+ ]
+}

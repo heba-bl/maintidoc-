@@ -1,0 +1,4 @@
+# Options comparées dans les benchmarks mais non retenues (inutiles pour faire tourner MaintiDoc).
+#   pip install -r requirements-benchmarks.txt
+python-doctr==1.2.0          # OCR comparé à RapidOCR (scripts/benchmark_ocr.py)
+open_clip_torch==4.2.2       # encodeur OpenCLIP XLM-R, option du benchmark CLIP (--encodeurs openclip-xlmr)

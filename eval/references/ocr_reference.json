@@ -1,0 +1,35 @@
+{
+ "source": "référentiel de génération du corpus (livrable 1 : data.py et gen_corpus.py)",
+ "pages": [
+  {
+   "document_id": "proc_vidange_cx12_v1",
+   "page": 1,
+   "texte": "Procédure de vidange Norvane CX-12 (v1)\nRubrique Valeur\nÉquipement(s) VEH-ESS-01\nVersion v1 (2023-06)\nObjet Remplacer l'huile moteur et le filtre.\nSécurité\nHuile chaude : risque de brûlure. Véhicule sur pont ou sur chandelles, jamais sur cric seul.\nOutillage\nClé dynamométrique\nBac de récupération\nHuile 5W-30\nFiltre et joint neufs\nÉtapes\n1 Faire tourner le moteur 5 minutes, puis le couper.\n2 Lever le véhicule et placer le bac sous le carter.\n3 Déposer le bouchon et laisser couler 10 minutes.\n4 Reposer le bouchon avec un joint neuf, serré à 25 N·m.\n5 Remplacer le filtre à huile, boîtier serré à 12 N·m.\n6 Remplir avec 3,2 L d'huile 5W-30.\n7 Démarrer, attendre l'extinction du voyant V04, couper, attendre 5 minutes et contrôler le niveau.\nContrôle final\nVérifier l'absence de fuite. Noter le kilométrage dans l'historique et remettre à zéro l'indicateur d'entretien.",
+   "faits": [
+    "VEH-ESS-01",
+    "v1 (2023-06)",
+    "25 N·m",
+    "12 N·m",
+    "3,2 L",
+    "5W-30",
+    "V04"
+   ]
+  },
+  {
+   "document_id": "fiche_atelier_fap_scan",
+   "page": 1,
+   "texte": "Fiche d'atelier – contrôle FAP\nRubrique Valeur\nÉquipement VEH-DSL-01\nDate 2025-11-11\nKilométrage 131 760 km\nTechnicien TECH-04\nVoyant V06\nCode lu P2002\nMasse de suie mesurée 43 g\nTableau 1\nObservation\nLa masse de suie dépasse le seuil de 40 g de la procédure v2. Régénération non lancée. FAP déposé pour contrôle visuel.\nDécision\nVéhicule immobilisé en attente du contrôle. Ne pas appliquer le seuil de 45 g de l'ancienne procédure v1.",
+   "faits": [
+    "VEH-DSL-01",
+    "2025-11-11",
+    "131 760 km",
+    "TECH-04",
+    "V06",
+    "P2002",
+    "43 g",
+    "40 g",
+    "45 g"
+   ]
+  }
+ ]
+}

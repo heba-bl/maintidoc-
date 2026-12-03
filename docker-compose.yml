@@ -1,0 +1,60 @@
+# Services de stockage de MaintiDoc : Qdrant (base vectorielle), PostgreSQL (métadonnées), MinIO (fichiers).
+#   docker compose up -d        puis renseigner .env (copie de .env.example)
+# Les mots de passe sont lus dans .env : aucun secret dans ce fichier.
+#
+# Images épinglées, vérifiées sur les registres le 2026-11-30 :
+# - qdrant/qdrant:v1.20.2 : même version mineure que qdrant-client 1.20.0 ;
+# - postgres:18.7-alpine : PostgreSQL 18 ; à partir de la 18, le volume se monte sur /var/lib/postgresql ;
+# - pgsty/minio : les images officielles minio/minio ne sont plus publiées sur Docker Hub (introuvables le
+#   2026-11-30). pgsty/minio est une version maintenue du même serveur MinIO (licence AGPL-3.0), mêmes variables,
+#   même API S3 et même console.
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.2
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-maintidoc}
+      POSTGRES_USER: ${POSTGRES_USER:-maintidoc}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?à définir dans .env}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  minio:
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-maintidoc}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?à définir dans .env}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  qdrant_data:
+  postgres_data:
+  minio_data:

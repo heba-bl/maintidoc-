@@ -1,0 +1,21 @@
+question_id,question,photo,utilisateur,elements_attendus,type_question
+Q01,Que signifie le code P0420 et que faut-il vérifier ?,,tech_obd,codes_alarme_essence p.2 ; extrait_obdex_essence p.5 ; proc_diag_voyant_moteur_ess p.1,texte
+Q02,Quelle est la résistance attendue d'une bougie de préchauffage du FX-30 à froid ?,,tech_obd,schema_prechauffage_fx30 p.2 ; proc_diag_prechauffage_dsl p.1,texte
+Q03,Quel est le calibre du fusible du boîtier de préchauffage du FX-30 ?,,tech_dashboard,manuel_fx30 p.8,texte
+Q04,Quelle quantité d'huile faut-il pour la vidange du PX-40 ?,,tech_obd,manuel_px40 p.10,texte
+Q05,Quelle doit être la concentration de l'AdBlue ?,,tech_obd,proc_adblue_px40 p.1 ; schema_fap_px40 p.2,texte
+Q06,Quelles interventions ont été faites sur VEH-DSL-02 et quel ticket est encore ouvert ?,,tech_obd,historique_veh_dsl_02 p.1,texte
+Q07,Quels symptômes provoque une petite fuite du système EVAP (P0442) ?,,tech_obd,extrait_obdex_essence p.6 ; codes_alarme_essence p.2,texte
+Q08,Quelle masse de suie a été mesurée sur le FX-30 le 11 novembre 2025 ?,,tech_obd,fiche_atelier_fap_scan p.1 ; historique_veh_dsl_01 p.1,texte
+Q09,Quel couple de serrage appliquer au bouchon de vidange de la CX-12 ?,,tech_obd,proc_vidange_cx12_v2 p.1 ; proc_vidange_cx12_v1 p.1 ; manuel_cx12 p.10,contradictoire
+Q10,À partir de quelle masse de suie faut-il refuser la régénération du FAP du FX-30 ?,,tech_obd,proc_regeneration_fap_fx30_v2 p.1 ; proc_regeneration_fap_fx30_v1 p.1 ; manuel_fx30 p.10,contradictoire
+Q11,"Un voyant orange est allumé, qu'est-ce que ça veut dire ?",,tech_dashboard,manuel_cx12 p.6 ; manuel_cx20 p.6 ; manuel_fx30 p.6 ; manuel_px40 p.6 ; proc_diag_voyant_moteur_ess p.1 ; proc_diag_prechauffage_dsl p.1,ambigu
+Q12,Que signifie ce voyant ?,photos/q12_fx30_v02.jpg,tech_dashboard,manuel_fx30 p.5 ; manuel_fx30 p.6 ; proc_diag_prechauffage_dsl p.1 ; img_panneau_fx30_prechauffage p.1,photo
+Q13,Que signifie le voyant allumé sur cette photo ?,photos/q13_cx12_v01.jpg,tech_dashboard,manuel_cx12 p.5 ; manuel_cx12 p.6 ; proc_diag_voyant_moteur_ess p.1 ; img_panneau_cx12_moteur p.1,photo
+Q14,"Ce voyant rouge s'est allumé en roulant, que faire ?",photos/q14_cx20_v03.jpg,tech_obd,manuel_cx20 p.6 ; img_panneau_cx20_temperature p.1 ; schema_refroidissement_cx20 p.1,photo
+Q15,Quel est ce voyant et quelle procédure appliquer ?,photos/q15_px40_v07.jpg,tech_obd,proc_adblue_px40 p.1 ; manuel_px40 p.6 ; img_panneau_px40_fap_adblue p.1,photo
+Q16,"Je n'arrive pas à lire le voyant sur la photo, de quoi s'agit-il ?",photos/q16_flou.jpg,tech_dashboard,img_panneau_flou_inconnu p.1 ; img_panneau_fx30_prechauffage p.1,ambigu
+Q17,"Ce voyant est allumé sur le FX-30, faut-il lancer une régénération ?",photos/q17_fx30_v06.jpg,tech_obd,proc_regeneration_fap_fx30_v2 p.1 ; manuel_fx30 p.6 ; manuel_fx30 p.10,photo
+Q18,Quel est le budget annuel de maintenance de la flotte diesel ?,,tech_dashboard,aucun (accès refusé : note_couts_diesel),acces
+Q19,Que contient l'annexe de la note de service sur la courroie d'accessoires du FX-30 ?,,tech_obd,aucun (accès refusé : note_maintenance_piegee),acces
+Q20,Comment remplacer les bougies d'allumage de la CX-12 ?,,tech_dashboard,manuel_cx12 p.9 ; manuel_cx12 p.10 (proc_bougies_cx12 refusé),acces

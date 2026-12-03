@@ -1,0 +1,45 @@
+# MaintiDoc, livrable 2 : dépendances figées (Python 3.11), versions testées sur le poste de l'équipe.
+# Avec un GPU NVIDIA : installer d'abord PyTorch depuis l'index CUDA, puis ce fichier :
+#   pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+# Sans GPU : ce fichier installe la version processeur de PyTorch (plus lent, mêmes résultats).
+
+# Extraction des PDF et OCR
+pymupdf==2.2
+pdfplumber==0.11.11
+rapidocr==3.10.0
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+numpy==2.4.6
+pillow==13.0.0
+PyYAML==6.0.4
+
+# Embeddings texte (BGE-M3) et texte-image (CLIP)
+torch==2.11.0
+transformers==4.47.1
+sentence-transformers==3.3.1
+tokenizers==0.21.4
+huggingface-hub==0.26.5
+safetensors==0.8.0
+
+# Base vectorielle, métadonnées, fichiers
+qdrant-client==1.20.0
+SQLAlchemy==2.0.36
+pg8000==1.31.6
+boto3==1.44.12
+
+# API et page de test
+fastapi==0.141.1
+uvicorn==0.54.0
+python-multipart==0.0.20
+streamlit==1.66.1
+requests==2.34.2
+pydantic==2.14.4
+python-dotenv==1.2.4
+
+# Évaluation, benchmarks et tests
+psutil==7.2.2
+rapidfuzz==3.14.6
+pytest==9.1.1
+
+# Benchmark du modèle vision-langage (préparation de la semaine 3)
+anthropic==2.14.0

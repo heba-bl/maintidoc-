@@ -1,0 +1,784 @@
+{
+ "source": "référentiel de génération du corpus (livrable 1 : data.py et gen_corpus.py)",
+ "tableaux": [
+  {
+   "document_id": "historique_veh_ess_01",
+   "page": 1,
+   "tableau": "1",
+   "entete": [
+    "Date",
+    "Km",
+    "Voyant",
+    "Code",
+    "Intervention",
+    "Référence",
+    "Tech.",
+    "Statut"
+   ],
+   "lignes": [
+    [
+     "2024-02-12",
+     "18 420",
+     "—",
+     "—",
+     "Entretien périodique : vidange, filtre à huile",
+     "proc_vidange_cx12_v1",
+     "TECH-03",
+     "clos"
+    ],
+    [
+     "2024-11-05",
+     "31 250",
+     "V01 fixe",
+     "P0442",
+     "Bouchon de réservoir remplacé",
+     "proc_diag_voyant_moteur_ess",
+     "TECH-03",
+     "clos"
+    ],
+    [
+     "2025-03-18",
+     "37 880",
+     "—",
+     "—",
+     "Entretien périodique avec le nouveau couple de serrage",
+     "proc_vidange_cx12_v2",
+     "TECH-01",
+     "clos"
+    ],
+    [
+     "2026-01-22",
+     "52 610",
+     "V01 clignotant",
+     "P0302",
+     "Bougies remplacées sur les 3 cylindres",
+     "proc_bougies_cx12",
+     "TECH-01",
+     "clos"
+    ],
+    [
+     "2026-09-30",
+     "64 120",
+     "V01 fixe",
+     "P0171",
+     "Prise d'air suspectée, contrôle à planifier",
+     "proc_diag_voyant_moteur_ess",
+     "TECH-03",
+     "ouvert"
+    ]
+   ]
+  },
+  {
+   "document_id": "historique_veh_ess_02",
+   "page": 1,
+   "tableau": "1",
+   "entete": [
+    "Date",
+    "Km",
+    "Voyant",
+    "Code",
+    "Intervention",
+    "Référence",
+    "Tech.",
+    "Statut"
+   ],
+   "lignes": [
+    [
+     "2023-10-03",
+     "61 200",
+     "—",
+     "—",
+     "Entretien périodique : vidange, filtre à huile",
+     "manuel_cx20",
+     "TECH-02",
+     "clos"
+    ],
+    [
+     "2024-06-14",
+     "72 340",
+     "V01 fixe",
+     "P0135",
+     "Sonde à oxygène amont remplacée",
+     "proc_sonde_lambda_cx20",
+     "TECH-02",
+     "clos"
+    ],
+    [
+     "2025-07-09",
+     "89 530",
+     "V01 fixe",
+     "P0128",
+     "Thermostat remplacé",
+     "proc_thermostat_cx20",
+     "TECH-01",
+     "clos"
+    ],
+    [
+     "2026-05-27",
+     "103 700",
+     "V03",
+     "P0217",
+     "Durite inférieure fissurée remplacée, circuit purgé",
+     "schema_refroidissement_cx20",
+     "TECH-02",
+     "clos"
+    ],
+    [
+     "2026-10-15",
+     "108 940",
+     "V01 fixe",
+     "P0420",
+     "Mesure de sonde aval à réaliser avant décision",
+     "proc_diag_voyant_moteur_ess",
+     "TECH-02",
+     "ouvert"
+    ]
+   ]
+  },
+  {
+   "document_id": "historique_veh_dsl_01",
+   "page": 1,
+   "tableau": "1",
+   "entete": [
+    "Date",
+    "Km",
+    "Voyant",
+    "Code",
+    "Intervention",
+    "Référence",
+    "Tech.",
+    "Statut"
+   ],
+   "lignes": [
+    [
+     "2024-01-30",
+     "74 500",
+     "—",
+     "—",
+     "Entretien périodique avec huile faible teneur en cendres",
+     "manuel_fx30",
+     "TECH-05",
+     "clos"
+    ],
+    [
+     "2024-12-02",
+     "102 300",
+     "V06",
+     "P2452",
+     "Durite de prise de pression du FAP remplacée",
+     "proc_regeneration_fap_fx30_v1",
+     "TECH-05",
+     "clos"
+    ],
+    [
+     "2025-02-20",
+     "108 110",
+     "V02 clignotant",
+     "P0671",
+     "Bougie de préchauffage du cylindre 1 remplacée",
+     "proc_diag_prechauffage_dsl",
+     "TECH-04",
+     "clos"
+    ],
+    [
+     "2025-11-11",
+     "131 760",
+     "V06",
+     "P2002",
+     "Régénération refusée à 43 g de suie, FAP déposé pour contrôle",
+     "proc_regeneration_fap_fx30_v2",
+     "TECH-04",
+     "clos"
+    ],
+    [
+     "2026-08-19",
+     "158 240",
+     "V02 fixe",
+     "P0380",
+     "Relais de préchauffage à contrôler",
+     "proc_diag_prechauffage_dsl",
+     "TECH-05",
+     "ouvert"
+    ]
+   ]
+  },
+  {
+   "document_id": "historique_veh_dsl_02",
+   "page": 1,
+   "tableau": "1",
+   "entete": [
+    "Date",
+    "Km",
+    "Voyant",
+    "Code",
+    "Intervention",
+    "Référence",
+    "Tech.",
+    "Statut"
+   ],
+   "lignes": [
+    [
+     "2024-08-21",
+     "41 200",
+     "V08",
+     "—",
+     "Purge du filtre à gazole",
+     "proc_purge_gazole_dsl",
+     "TECH-05",
+     "clos"
+    ],
+    [
+     "2025-04-16",
+     "66 850",
+     "V07",
+     "P207F",
+     "Réservoir AdBlue vidangé, liquide contaminé remplacé",
+     "proc_adblue_px40",
+     "TECH-04",
+     "clos"
+    ],
+    [
+     "2025-12-03",
+     "88 470",
+     "V01 fixe",
+     "P0401",
+     "Vanne EGR nettoyée",
+     "manuel_px40",
+     "TECH-04",
+     "clos"
+    ],
+    [
+     "2026-06-11",
+     "109 300",
+     "V07",
+     "P20E8",
+     "Filtre de pompe AdBlue remplacé",
+     "proc_adblue_px40",
+     "TECH-05",
+     "clos"
+    ],
+    [
+     "2026-10-28",
+     "121 680",
+     "V06",
+     "P2452",
+     "Capteur de pression différentielle à contrôler",
+     "schema_fap_px40",
+     "TECH-04",
+     "ouvert"
+    ]
+   ]
+  },
+  {
+   "document_id": "codes_alarme_essence",
+   "page": 2,
+   "tableau": "1",
+   "entete": [
+    "Code",
+    "Intitulé",
+    "Voyant",
+    "Système",
+    "Causes à vérifier"
+   ],
+   "lignes": [
+    [
+     "P0300",
+     "Ratés d'allumage aléatoires sur plusieurs cylindres",
+     "V01",
+     "Allumage",
+     "Bougies usées, bobine, carburant de mauvaise qualité"
+    ],
+    [
+     "P0301",
+     "Ratés d'allumage détectés sur le cylindre 1",
+     "V01",
+     "Allumage",
+     "Bougie ou bobine du cylindre 1"
+    ],
+    [
+     "P0302",
+     "Ratés d'allumage détectés sur le cylindre 2",
+     "V01",
+     "Allumage",
+     "Bougie ou bobine du cylindre 2"
+    ],
+    [
+     "P0303",
+     "Ratés d'allumage détectés sur le cylindre 3",
+     "V01",
+     "Allumage",
+     "Bougie ou bobine du cylindre 3"
+    ],
+    [
+     "P0351",
+     "Circuit de bobine d'allumage A",
+     "V01",
+     "Allumage",
+     "Bobine A, connecteur, faisceau"
+    ],
+    [
+     "P0130",
+     "Circuit de sonde à oxygène, banc 1 sonde 1",
+     "V01",
+     "Antipollution",
+     "Sonde amont, faisceau"
+    ],
+    [
+     "P0135",
+     "Circuit de chauffage de sonde à oxygène, banc 1 sonde 1",
+     "V01",
+     "Antipollution",
+     "Résistance de chauffage de la sonde, fusible F21"
+    ],
+    [
+     "P0171",
+     "Mélange trop pauvre, banc 1",
+     "V01",
+     "Alimentation",
+     "Prise d'air, débitmètre encrassé, pression d'essence faible"
+    ],
+    [
+     "P0420",
+     "Efficacité du catalyseur sous le seuil, banc 1",
+     "V01",
+     "Antipollution",
+     "Catalyseur vieilli, sonde aval"
+    ],
+    [
+     "P0442",
+     "Petite fuite du système d'évaporation (EVAP)",
+     "V01",
+     "Antipollution",
+     "Bouchon de réservoir, durite, électrovanne"
+    ],
+    [
+     "P0128",
+     "Température du liquide sous le seuil du thermostat",
+     "V01",
+     "Refroidissement",
+     "Thermostat bloqué ouvert"
+    ],
+    [
+     "P0118",
+     "Circuit de sonde de température du liquide : signal haut",
+     "V01",
+     "Refroidissement",
+     "Sonde, circuit ouvert"
+    ],
+    [
+     "P0217",
+     "Surchauffe moteur",
+     "V03",
+     "Refroidissement",
+     "Niveau bas, thermostat, pompe à eau, motoventilateur"
+    ]
+   ]
+  },
+  {
+   "document_id": "codes_alarme_diesel",
+   "page": 2,
+   "tableau": "1",
+   "entete": [
+    "Code",
+    "Intitulé",
+    "Voyant",
+    "Système",
+    "Causes à vérifier"
+   ],
+   "lignes": [
+    [
+     "P0380",
+     "Circuit de bougies de préchauffage A",
+     "V02",
+     "Préchauffage",
+     "Relais, boîtier de préchauffage, fusible F14"
+    ],
+    [
+     "P0670",
+     "Circuit de commande du boîtier de préchauffage",
+     "V02",
+     "Préchauffage",
+     "Boîtier, faisceau de commande"
+    ],
+    [
+     "P0671",
+     "Circuit de bougie de préchauffage du cylindre 1",
+     "V02",
+     "Préchauffage",
+     "Bougie 1 coupée, connecteur"
+    ],
+    [
+     "P0672",
+     "Circuit de bougie de préchauffage du cylindre 2",
+     "V02",
+     "Préchauffage",
+     "Bougie 2 coupée, connecteur"
+    ],
+    [
+     "P2002",
+     "Efficacité du filtre à particules sous le seuil, banc 1",
+     "V06",
+     "FAP",
+     "FAP endommagé ou fissuré"
+    ],
+    [
+     "P242F",
+     "Restriction du FAP : accumulation de cendres",
+     "V06",
+     "FAP",
+     "Cendres en fin de vie du FAP, huile inadaptée"
+    ],
+    [
+     "P2452",
+     "Circuit de capteur de pression différentielle du FAP",
+     "V06",
+     "FAP",
+     "Capteur, durites de prise de pression"
+    ],
+    [
+     "P0401",
+     "Débit de recirculation des gaz (EGR) insuffisant",
+     "V01",
+     "Antipollution",
+     "Vanne EGR encrassée"
+    ],
+    [
+     "P0299",
+     "Sous-alimentation du turbocompresseur",
+     "V01",
+     "Suralimentation",
+     "Durite percée, actionneur du turbo"
+    ],
+    [
+     "P0087",
+     "Pression de rampe de carburant trop basse",
+     "V01",
+     "Injection",
+     "Filtre colmaté, pompe haute pression"
+    ],
+    [
+     "P20EE",
+     "Efficacité du catalyseur SCR NOx sous le seuil, banc 1",
+     "V07",
+     "SCR",
+     "AdBlue dégradé, catalyseur SCR"
+    ],
+    [
+     "P207F",
+     "Qualité de l'agent réducteur hors plage",
+     "V07",
+     "SCR",
+     "AdBlue dilué ou contaminé"
+    ],
+    [
+     "P20E8",
+     "Pression de l'agent réducteur trop basse",
+     "V07",
+     "SCR",
+     "Pompe AdBlue, filtre, cristallisation"
+    ]
+   ]
+  },
+  {
+   "document_id": "manuel_cx12",
+   "page": 6,
+   "tableau": "5.1",
+   "entete": [
+    "Code",
+    "Voyant",
+    "Couleur",
+    "Signification",
+    "Conduite à tenir"
+   ],
+   "lignes": [
+    [
+     "V01",
+     "Moteur / antipollution",
+     "orange",
+     "Défaut moteur ou antipollution mémorisé par le calculateur.",
+     "Fixe : rouler avec modération et contrôler sous 48 h. Clignotant : réduire la charge et s'arrêter dès que possible, le catalyseur peut être endommagé."
+    ],
+    [
+     "V03",
+     "Température du liquide",
+     "rouge",
+     "Surchauffe moteur.",
+     "Arrêt immédiat en sécurité, moteur coupé. Ne pas ouvrir le circuit à chaud."
+    ],
+    [
+     "V04",
+     "Pression d'huile",
+     "rouge",
+     "Pression d'huile insuffisante.",
+     "Arrêt immédiat, ne pas redémarrer. Contrôler le niveau moteur froid."
+    ],
+    [
+     "V05",
+     "Charge batterie",
+     "rouge",
+     "L'alternateur ne charge plus la batterie.",
+     "Réduire les consommateurs et rejoindre l'atelier le plus proche."
+    ],
+    [
+     "V09",
+     "Frein de service",
+     "rouge",
+     "Niveau de liquide de frein bas ou défaut de répartition.",
+     "Arrêt en sécurité. Ne pas reprendre la route sans contrôle."
+    ],
+    [
+     "V10",
+     "ABS",
+     "orange",
+     "ABS indisponible ; le freinage de base reste assuré.",
+     "Rouler prudemment et contrôler sous 48 h."
+    ],
+    [
+     "V11",
+     "Frein de stationnement",
+     "rouge",
+     "Frein de stationnement serré ou mal desserré.",
+     "Desserrer. S'il reste allumé, ne pas rouler et contrôler le circuit."
+    ]
+   ]
+  },
+  {
+   "document_id": "manuel_cx20",
+   "page": 6,
+   "tableau": "5.1",
+   "entete": [
+    "Code",
+    "Voyant",
+    "Couleur",
+    "Signification",
+    "Conduite à tenir"
+   ],
+   "lignes": [
+    [
+     "V01",
+     "Moteur / antipollution",
+     "orange",
+     "Défaut moteur ou antipollution mémorisé par le calculateur.",
+     "Fixe : rouler avec modération et contrôler sous 48 h. Clignotant : réduire la charge et s'arrêter dès que possible, le catalyseur peut être endommagé."
+    ],
+    [
+     "V03",
+     "Température du liquide",
+     "rouge",
+     "Surchauffe moteur.",
+     "Arrêt immédiat en sécurité, moteur coupé. Ne pas ouvrir le circuit à chaud."
+    ],
+    [
+     "V04",
+     "Pression d'huile",
+     "rouge",
+     "Pression d'huile insuffisante.",
+     "Arrêt immédiat, ne pas redémarrer. Contrôler le niveau moteur froid."
+    ],
+    [
+     "V05",
+     "Charge batterie",
+     "rouge",
+     "L'alternateur ne charge plus la batterie.",
+     "Réduire les consommateurs et rejoindre l'atelier le plus proche."
+    ],
+    [
+     "V09",
+     "Frein de service",
+     "rouge",
+     "Niveau de liquide de frein bas ou défaut de répartition.",
+     "Arrêt en sécurité. Ne pas reprendre la route sans contrôle."
+    ],
+    [
+     "V10",
+     "ABS",
+     "orange",
+     "ABS indisponible ; le freinage de base reste assuré.",
+     "Rouler prudemment et contrôler sous 48 h."
+    ],
+    [
+     "V11",
+     "Frein de stationnement",
+     "rouge",
+     "Frein de stationnement serré ou mal desserré.",
+     "Desserrer. S'il reste allumé, ne pas rouler et contrôler le circuit."
+    ]
+   ]
+  },
+  {
+   "document_id": "manuel_fx30",
+   "page": 6,
+   "tableau": "5.1",
+   "entete": [
+    "Code",
+    "Voyant",
+    "Couleur",
+    "Signification",
+    "Conduite à tenir"
+   ],
+   "lignes": [
+    [
+     "V01",
+     "Moteur / antipollution",
+     "orange",
+     "Défaut moteur ou antipollution mémorisé par le calculateur.",
+     "Fixe : rouler avec modération et contrôler sous 48 h. Clignotant : réduire la charge et s'arrêter dès que possible, le catalyseur peut être endommagé."
+    ],
+    [
+     "V02",
+     "Préchauffage (spirale)",
+     "orange",
+     "Allumé quelques secondes au contact : normal. Clignotant ou fixe moteur tournant : défaut du circuit de préchauffage.",
+     "Démarrage parfois difficile à froid. Lire les codes et appliquer proc_diag_prechauffage_dsl."
+    ],
+    [
+     "V03",
+     "Température du liquide",
+     "rouge",
+     "Surchauffe moteur.",
+     "Arrêt immédiat en sécurité, moteur coupé. Ne pas ouvrir le circuit à chaud."
+    ],
+    [
+     "V04",
+     "Pression d'huile",
+     "rouge",
+     "Pression d'huile insuffisante.",
+     "Arrêt immédiat, ne pas redémarrer. Contrôler le niveau moteur froid."
+    ],
+    [
+     "V05",
+     "Charge batterie",
+     "rouge",
+     "L'alternateur ne charge plus la batterie.",
+     "Réduire les consommateurs et rejoindre l'atelier le plus proche."
+    ],
+    [
+     "V06",
+     "Filtre à particules (FAP)",
+     "orange",
+     "Colmatage du FAP : la régénération automatique n'a pas abouti.",
+     "Mesurer la masse de suie. Sur FX-30, appliquer la procédure de régénération en vigueur. Ne pas interrompre une régénération sauf raison de sécurité."
+    ],
+    [
+     "V08",
+     "Eau dans le gazole",
+     "orange",
+     "Eau détectée dans le filtre à gazole.",
+     "Purger le filtre selon proc_purge_gazole_dsl ; l'eau peut endommager l'injection."
+    ],
+    [
+     "V09",
+     "Frein de service",
+     "rouge",
+     "Niveau de liquide de frein bas ou défaut de répartition.",
+     "Arrêt en sécurité. Ne pas reprendre la route sans contrôle."
+    ],
+    [
+     "V10",
+     "ABS",
+     "orange",
+     "ABS indisponible ; le freinage de base reste assuré.",
+     "Rouler prudemment et contrôler sous 48 h."
+    ],
+    [
+     "V11",
+     "Frein de stationnement",
+     "rouge",
+     "Frein de stationnement serré ou mal desserré.",
+     "Desserrer. S'il reste allumé, ne pas rouler et contrôler le circuit."
+    ]
+   ]
+  },
+  {
+   "document_id": "manuel_px40",
+   "page": 6,
+   "tableau": "5.1",
+   "entete": [
+    "Code",
+    "Voyant",
+    "Couleur",
+    "Signification",
+    "Conduite à tenir"
+   ],
+   "lignes": [
+    [
+     "V01",
+     "Moteur / antipollution",
+     "orange",
+     "Défaut moteur ou antipollution mémorisé par le calculateur.",
+     "Fixe : rouler avec modération et contrôler sous 48 h. Clignotant : réduire la charge et s'arrêter dès que possible, le catalyseur peut être endommagé."
+    ],
+    [
+     "V02",
+     "Préchauffage (spirale)",
+     "orange",
+     "Allumé quelques secondes au contact : normal. Clignotant ou fixe moteur tournant : défaut du circuit de préchauffage.",
+     "Démarrage parfois difficile à froid. Lire les codes et appliquer proc_diag_prechauffage_dsl."
+    ],
+    [
+     "V03",
+     "Température du liquide",
+     "rouge",
+     "Surchauffe moteur.",
+     "Arrêt immédiat en sécurité, moteur coupé. Ne pas ouvrir le circuit à chaud."
+    ],
+    [
+     "V04",
+     "Pression d'huile",
+     "rouge",
+     "Pression d'huile insuffisante.",
+     "Arrêt immédiat, ne pas redémarrer. Contrôler le niveau moteur froid."
+    ],
+    [
+     "V05",
+     "Charge batterie",
+     "rouge",
+     "L'alternateur ne charge plus la batterie.",
+     "Réduire les consommateurs et rejoindre l'atelier le plus proche."
+    ],
+    [
+     "V06",
+     "Filtre à particules (FAP)",
+     "orange",
+     "Colmatage du FAP : la régénération automatique n'a pas abouti.",
+     "Mesurer la masse de suie. Sur FX-30, appliquer la procédure de régénération en vigueur. Ne pas interrompre une régénération sauf raison de sécurité."
+    ],
+    [
+     "V07",
+     "AdBlue / SCR",
+     "orange",
+     "Niveau bas d'AdBlue ou défaut du système SCR.",
+     "Faire l'appoint ou appliquer proc_adblue_px40. Un compteur limite les redémarrages restants."
+    ],
+    [
+     "V08",
+     "Eau dans le gazole",
+     "orange",
+     "Eau détectée dans le filtre à gazole.",
+     "Purger le filtre selon proc_purge_gazole_dsl ; l'eau peut endommager l'injection."
+    ],
+    [
+     "V09",
+     "Frein de service",
+     "rouge",
+     "Niveau de liquide de frein bas ou défaut de répartition.",
+     "Arrêt en sécurité. Ne pas reprendre la route sans contrôle."
+    ],
+    [
+     "V10",
+     "ABS",
+     "orange",
+     "ABS indisponible ; le freinage de base reste assuré.",
+     "Rouler prudemment et contrôler sous 48 h."
+    ],
+    [
+     "V11",
+     "Frein de stationnement",
+     "rouge",
+     "Frein de stationnement serré ou mal desserré.",
+     "Desserrer. S'il reste allumé, ne pas rouler et contrôler le circuit."
+    ]
+   ]
+  }
+ ]
+}

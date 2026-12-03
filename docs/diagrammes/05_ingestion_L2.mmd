@@ -1,0 +1,20 @@
+flowchart LR
+  INV["inventaire.csv<br/>métadonnées et groupes"] --> CTRL{"Contrôle<br/>fichiers = inventaire"}
+  CTRL --> PDF["PDF texte<br/>PyMuPDF"]
+  CTRL --> SCAN["PDF scanné<br/>RapidOCR"]
+  CTRL --> IMG["Photo<br/>originale + OCR du texte visible"]
+  PDF --> TAB["Tableaux : PyMuPDF find_tables<br/>+ réparation des mots coupés<br/>+ contrôle croisé pdfplumber"]
+  PDF --> FIG["Figures : images incrustées<br/>et schémas vectoriels"]
+  PDF --> TXT["Texte structuré<br/>titres, listes, encadrés"]
+  SCAN --> TXT
+  TXT --> DEC["Découpage par structure<br/>passage = section, 900 car. cible"]
+  TAB --> DEC
+  FIG --> DEC
+  IMG --> DEC
+  DEC --> META["Métadonnées de l'inventaire<br/>document, version, page, élément,<br/>équipement, famille, groupes"]
+  META --> BGE["BGE-M3<br/>dense + lexical"]
+  META --> CLIP["CLIP multilingue<br/>figures et photos"]
+  BGE --> QT[("Qdrant<br/>maintidoc_texte")]
+  CLIP --> QI[("Qdrant<br/>maintidoc_image")]
+  META --> PG[("PostgreSQL<br/>documents, éléments, journal")]
+  DEC --> MN[("MinIO<br/>originaux, pages, figures")]

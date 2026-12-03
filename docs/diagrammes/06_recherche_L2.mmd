@@ -1,0 +1,13 @@
+flowchart TB
+  Q["Question + photo facultative"] --> API["API FastAPI · en-tête X-Utilisateur"]
+  API --> U{"Utilisateur connu ?<br/>groupes lus côté serveur"}
+  U -->|non| R401["401 refusé"]
+  U -->|oui| F["Filtre Qdrant : groupes_acces ∩ groupes de l'utilisateur"]
+  F --> L1["texte dense<br/>BGE-M3"] & L2["texte lexical<br/>BGE-M3"] & L3["visuel<br/>CLIP(question)"] & L4["photo<br/>CLIP(photo)"]
+  L1 & L2 & L3 & L4 --> RRF["Fusion RRF, k = 60"]
+  RRF --> V["Contrôle à l'affichage"]
+  V --> TOP["5 meilleurs éléments : document, page, type, extrait ou miniature, score"]
+  TOP --> O["Ouverture d'une page ou d'une image"]
+  O --> C{"Groupes du document<br/>relus dans la base"}
+  C -->|non| R403["403 refusé"]
+  C -->|oui| IMG["Image servie"]

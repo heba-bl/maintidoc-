@@ -1,0 +1,50 @@
+# Paramètres de MaintiDoc (livrable 2) : ingestion, indexation, recherche.
+# Aucun secret ici : les mots de passe et adresses des services viennent du fichier .env (voir .env.example).
+
+ingestion:
+  passage:
+    # Tailles en caractères. Justification dans le README et le rapport (section « Choix d'ingestion ») :
+    # une section du corpus fait le plus souvent moins de 900 caractères, donc 1 section = 1 passage.
+    taille_cible: 900
+    taille_max: 1400
+    taille_min: 200
+    chevauchement: 150
+  tableau:
+    # Un tableau long est coupé par groupes de lignes, en-tête répété dans chaque groupe.
+    taille_cible: 700
+  rendu:
+    page_dpi: 110        # image de chaque page (ouverture d'une page, VLM en semaine 3)
+    figure_dpi: 200      # image de chaque figure conservée
+    miniature_px: 320
+  ocr:
+    moteur: rapidocr     # retenu après benchmark (eval/benchmark_outils.csv) ; autre option mesurée : doctr
+    agrandissement: 1.0  # essai à 2.0 : une ligne du scan devient illisible, sans gain ailleurs
+    confiance_min: 0.5
+    images: true         # lire aussi le texte visible sur les photos (plaques, voyants en toutes lettres)
+    images_min_caracteres: 12
+
+indexation:
+  texte:
+    modele: BAAI/bge-m3
+    revision: 5617a9f61b028005a4858fdac845db406aefb181   # révision Hugging Face figée (reproductibilité)
+    dimension: 1024
+    lexical: true        # vecteurs creux (poids lexicaux) de BGE-M3 en plus du vecteur dense
+    longueur_max: 1024   # tokens ; nos éléments en comptent moins de 600
+    taille_lot: 16
+  image:
+    modele: clip-multilingue   # clé d'un encodeur déclaré dans src/indexation/encodeur_image.py
+    taille_lot: 16
+  qdrant:
+    collection_texte: maintidoc_texte
+    collection_image: maintidoc_image
+
+recherche:
+  top_k: 5
+  candidats_par_liste: 20
+  rrf_k: 60
+  # Poids de chaque liste dans la fusion RRF pondérée.
+  poids:
+    texte_dense: 1.0
+    texte_lexical: 1.0
+    visuel: 1.0
+    photo: 1.0
